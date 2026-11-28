@@ -1,6 +1,5 @@
 import { easeInOut, squareToXZ, type ShotSpec, type Timeline } from "./timeline";
 
-const FPS = 30;
 
 type Shot = {
   tx: number; ty: number; tz: number; // look-at target
@@ -55,8 +54,8 @@ const resolve = (spec: ShotSpec): Shot => {
 
 type State = { tx: number; ty: number; tz: number; dist: number; elev: number; az: number; fov: number };
 
-const stateAt = (shot: Shot, shotStart: number, frame: number): State => {
-  const secs = (frame - shotStart) / FPS;
+const stateAt = (shot: Shot, shotStart: number, frame: number, fps: number): State => {
+  const secs = (frame - shotStart) / fps;
   let s: State = { tx: shot.tx, ty: shot.ty, tz: shot.tz, dist: shot.dist, elev: shot.elev, az: shot.az, fov: shot.fov };
   if (shot.from && shot.over) {
     const k = easeInOut(Math.min(1, Math.max(0, secs / shot.over)));
@@ -93,15 +92,15 @@ export const getCamera = (timeline: Timeline, frame: number) => {
   let i = 0;
   for (let k = 0; k < resolved.length; k++) if (resolved[k].frame <= frame) i = k;
   const cur = resolved[i];
-  let st = stateAt(cur.spec, cur.frame, frame);
+  let st = stateAt(cur.spec, cur.frame, frame, timeline.fps);
   if (i > 0 && frame < cur.frame + cur.transition) {
     const prev = resolved[i - 1];
-    const from = stateAt(prev.spec, prev.frame, frame);
+    const from = stateAt(prev.spec, prev.frame, frame, timeline.fps);
     const k = easeInOut((frame - cur.frame) / cur.transition);
     st = mix(from, st, k);
   }
   // subtle handheld breathing
-  const t = frame / FPS;
+  const t = frame / timeline.fps;
   const breathe = Math.sin(t * 0.7) * 0.25 + Math.sin(t * 1.3) * 0.12;
   const el = ((st.elev + breathe) * Math.PI) / 180;
   const az = (st.az * Math.PI) / 180;

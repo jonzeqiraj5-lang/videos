@@ -5,10 +5,12 @@ import { ChessScene } from "./three/ChessScene";
 import type { Timeline } from "./timeline";
 import fullGame from "./data/full-game.json";
 import sacrifice from "./data/sacrifice.json";
+import legalsMate from "./data/legals-mate.json";
 
 export const timelines = {
   sacrifice: sacrifice as unknown as Timeline,
   fullGame: fullGame as unknown as Timeline,
+  legalsMate: legalsMate as unknown as Timeline,
 };
 
 export const ChessVideo: React.FC<{ tl: Timeline }> = ({ tl }) => {
@@ -25,4 +27,5 @@ export const ChessVideo: React.FC<{ tl: Timeline }> = ({ tl }) => {
 };
 
 export const BishopSacrifice: React.FC = () => <ChessVideo tl={timelines.sacrifice} />;
+export const LegalsMate: React.FC = () => <ChessVideo tl={timelines.legalsMate} />;
 export const GameOfTheCentury: React.FC = () => <ChessVideo tl={timelines.fullGame} />;

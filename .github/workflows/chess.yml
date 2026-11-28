@@ -9,8 +9,8 @@ on:
       video:
         description: "Which video"
         type: choice
-        options: [sacrifice, full-game]
-        default: sacrifice
+        options: [legals-mate, sacrifice, full-game]
+        default: legals-mate
       rebuild:
         description: "Regenerate narration, timeline and soundtrack first (needed after editing chess/scripts/*.json)"
         type: boolean
@@ -19,7 +19,7 @@ on:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 340
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
 
@@ -54,7 +54,11 @@ jobs:
 
       - name: Render MP4
         run: |
-          if [ "${{ inputs.video }}" = "full-game" ]; then COMP=GameOfTheCentury; else COMP=BishopSacrifice; fi
+          case "${{ inputs.video }}" in
+            full-game) COMP=GameOfTheCentury ;;
+            legals-mate) COMP=LegalsMate ;;
+            *) COMP=BishopSacrifice ;;
+          esac
           npx remotion render "$COMP" "out/${{ inputs.video }}.mp4" --gl=angle
           ls -lh out
 

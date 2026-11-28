@@ -59,7 +59,7 @@ export const getPieceVisuals = (timeline: Timeline, frame: number): PieceVisual[
     if (ply.capture) {
       const v = state.get(ply.capture.id)!;
       const hitFrame = ply.start + ply.duration * 0.72;
-      const c = Math.min(1, Math.max(0, (frame - hitFrame) / CAPTURE_OUT));
+      const c = Math.min(1, Math.max(0, (frame - hitFrame) / (CAPTURE_OUT * timeline.fps / 30)));
       if (c > 0) {
         v.y = -c * 0.5;
         v.tilt = c * 0.9;

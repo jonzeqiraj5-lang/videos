@@ -99,16 +99,22 @@ const glowTexture = () => {
 };
 
 // ---------- Board ----------
-const Board: React.FC = () => {
+const Board: React.FC<{ theme: Timeline["theme"] }> = ({ theme }) => {
   const squares = useMemo(() => {
     const out: { key: string; x: number; z: number; mat: THREE.Material }[] = [];
     for (let f = 0; f < 8; f++) {
       for (let r = 1; r <= 8; r++) {
         const sq = String.fromCharCode(97 + f) + r;
         const light = (f + r) % 2 === 1;
-        const tex = light
-          ? woodTexture(f * 13 + r * 7, "#dcc095", "#9a7346")
-          : woodTexture(f * 17 + r * 11 + 500, "#6e4325", "#2e170a");
+        const green = theme === "green";
+        // "green" = classic Chess.com colours (#EBECD0 / #779556) with a faint satin grain
+        const tex = green
+          ? light
+            ? woodTexture(f * 13 + r * 7, "#ebecd0", "#d9dbb8")
+            : woodTexture(f * 17 + r * 11 + 500, "#779556", "#6a874b")
+          : light
+            ? woodTexture(f * 13 + r * 7, "#dcc095", "#9a7346")
+            : woodTexture(f * 17 + r * 11 + 500, "#6e4325", "#2e170a");
         tex.rotation = (f + r) % 2 === 0 ? 0 : Math.PI / 2;
         tex.center.set(0.5, 0.5);
         const mat = new THREE.MeshPhysicalMaterial({
@@ -122,7 +128,7 @@ const Board: React.FC = () => {
       }
     }
     return out;
-  }, []);
+  }, [theme]);
   const frameMat = useMemo(
     () => new THREE.MeshPhysicalMaterial({ map: frameTexture(), roughness: 0.35, clearcoat: 1, clearcoatRoughness: 0.1 }),
     [],
@@ -234,9 +240,10 @@ const Arrow: React.FC<{ from: string; to: string; color: string; grow: number; o
 const Annotations: React.FC<{ frame: number; glow: THREE.Texture; tl: Timeline }> = ({ frame, glow, tl }) => {
   const cue = activeCue(tl, frame);
   const local = frame - cue.start;
-  const fadeOut = Math.min(1, Math.max(0, (cue.end - frame) / 8));
-  const fadeIn = Math.min(1, local / 10);
-  const pulse = 0.75 + 0.25 * Math.sin(frame / 5);
+  const u = tl.fps / 30; // timings below are authored at 30 fps
+  const fadeOut = Math.min(1, Math.max(0, (cue.end - frame) / (8 * u)));
+  const fadeIn = Math.min(1, local / (10 * u));
+  const pulse = 0.75 + 0.25 * Math.sin(frame / (5 * u));
 
   // last move squares + check glow
   const pi = currentPlyIndex(tl, frame);
@@ -257,8 +264,8 @@ const Annotations: React.FC<{ frame: number; glow: THREE.Texture; tl: Timeline }
         <SquareGlow key={`h${i}`} square={sq} color={COLORS[c] ?? c} opacity={fadeIn * fadeOut * pulse} tex={glow} />
       ))}
       {cue.arrows.map(([a, b, c], i) => {
-        const startAt = 8 + i * 10;
-        const grow = Math.min(1, Math.max(0, (local - startAt) / 14));
+        const startAt = (8 + i * 10) * u;
+        const grow = Math.min(1, Math.max(0, (local - startAt) / (14 * u)));
         return grow > 0 ? <Arrow key={`a${i}`} from={a} to={b} color={COLORS[c] ?? c} grow={grow} opacity={fadeOut} /> : null;
       })}
     </group>
@@ -323,7 +330,7 @@ export const ChessScene: React.FC<{ tl: Timeline }> = ({ tl }) => {
       />
       <directionalLight position={[-6, 7, -10]} intensity={1.1} color="#7fa2ff" />
       <pointLight position={[-9, 4, 6]} intensity={0.5} decay={0} color="#ffab66" />
-      <Board />
+      <Board theme={tl.theme} />
       <Pieces frame={frame} tl={tl} />
       <Annotations frame={frame} glow={glow} tl={tl} />
     </>

@@ -22,7 +22,9 @@ const PlayerBar: React.FC<{ tl: Timeline; frame: number }> = ({ tl, frame }) => 
   const ply = idx >= 0 ? tl.plies[idx] : null;
   const moveLabel = ply ? `${ply.moveNumber}${ply.color === "w" ? "." : "…"} ${ply.san}` : "";
   const toMove = !ply || ply.color === "b" ? "w" : "b";
-  const appear = interpolate(frame, [20, 45], [0, 1], clamp);
+  const u = tl.fps / 30;
+  const appear = interpolate(frame, [20 * u, 45 * u], [0, 1], clamp);
+  const pl = tl.players ?? { white: "Donald Byrne", whiteSub: "White", black: "Bobby Fischer", blackSub: "Black · age 13" };
   const Name: React.FC<{ name: string; sub: string; color: "w" | "b"; align: "left" | "right" }> = ({ name, sub, color, align }) => (
     <div style={{ display: "flex", flexDirection: align === "left" ? "row" : "row-reverse", alignItems: "center", gap: 18 }}>
       <div
@@ -42,8 +44,8 @@ const PlayerBar: React.FC<{ tl: Timeline; frame: number }> = ({ tl, frame }) => 
   return (
     <div style={{ position: "absolute", top: 190, left: 60, right: 60, opacity: appear }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-        <Name name="Donald Byrne" sub="White" color="w" align="left" />
-        <Name name="Bobby Fischer" sub="Black · age 13" color="b" align="right" />
+        <Name name={pl.white} sub={pl.whiteSub} color="w" align="left" />
+        <Name name={pl.black} sub={pl.blackSub} color="b" align="right" />
       </div>
       {moveLabel ? (
         <div style={{ marginTop: 22, display: "flex", justifyContent: "center" }}>
@@ -58,11 +60,12 @@ const PlayerBar: React.FC<{ tl: Timeline; frame: number }> = ({ tl, frame }) => 
 
 const TitleCard: React.FC<{ tl: Timeline; frame: number }> = ({ tl, frame }) => {
   const cue = tl.cues.find((c) => c.title);
-  if (!cue || frame > cue.end + 20) return null;
+  const u = tl.fps / 30;
+  if (!cue || frame > cue.end + 20 * u) return null;
   const { fps } = { fps: tl.fps };
-  const s = spring({ frame: frame - 6, fps, config: { damping: 200 } });
-  const out = interpolate(frame, [cue.end - 10, cue.end + 18], [1, 0], clamp);
-  const line = interpolate(frame, [18, 50], [0, 1], clamp);
+  const s = spring({ frame: frame - 6 * u, fps, config: { damping: 200 } });
+  const out = interpolate(frame, [cue.end - 10 * u, cue.end + 18 * u], [1, 0], clamp);
+  const line = interpolate(frame, [18 * u, 50 * u], [0, 1], clamp);
   return (
     <AbsoluteFill style={{ alignItems: "center", paddingTop: 420, opacity: out }}>
       <div style={{ fontFamily: sans, fontWeight: 700, fontSize: 30, letterSpacing: 12, color: GOLD, opacity: s, textTransform: "uppercase" }}>
@@ -87,9 +90,10 @@ const Badge: React.FC<{ tl: Timeline; frame: number }> = ({ tl, frame }) => {
   const cue = activeCue(tl, frame);
   if (!cue.badge || frame < cue.badgeFrame) return null;
   const s = spring({ frame: frame - cue.badgeFrame, fps, config: { damping: 11, stiffness: 160 } });
-  const out = interpolate(frame, [cue.end - 12, cue.end], [1, 0], clamp);
+  const u = tl.fps / 30;
+  const out = interpolate(frame, [cue.end - 12 * u, cue.end], [1, 0], clamp);
   const brilliant = cue.badge.includes("!!") || cue.badge.includes("#");
-  const flash = brilliant ? interpolate(frame - cue.badgeFrame, [0, 4, 22], [0, 0.3, 0], clamp) : 0;
+  const flash = brilliant ? interpolate(frame - cue.badgeFrame, [0, 4 * u, 22 * u], [0, 0.3, 0], clamp) : 0;
   return (
     <>
       {flash > 0 ? <AbsoluteFill style={{ background: `rgba(255,220,150,${flash})`, mixBlendMode: "screen" }} /> : null}
@@ -111,9 +115,10 @@ const Badge: React.FC<{ tl: Timeline; frame: number }> = ({ tl, frame }) => {
 /** Karaoke-style subtitles synced to the narration timing. */
 const Subtitles: React.FC<{ tl: Timeline; frame: number }> = ({ tl, frame }) => {
   const cue = activeCue(tl, frame);
-  const cap = cue.captions.find((c) => frame >= c.start - 2 && frame <= c.end + 6);
+  const u = tl.fps / 30;
+  const cap = cue.captions.find((c) => frame >= c.start - 2 * u && frame <= c.end + 6 * u);
   if (!cap) return null;
-  const appear = interpolate(frame, [cap.start - 2, cap.start + 4], [0, 1], clamp);
+  const appear = interpolate(frame, [cap.start - 2 * u, cap.start + 4 * u], [0, 1], clamp);
   return (
     <div style={{ position: "absolute", top: 1360, left: 70, right: 70, display: "flex", justifyContent: "center" }}>
       <div
@@ -125,7 +130,7 @@ const Subtitles: React.FC<{ tl: Timeline; frame: number }> = ({ tl, frame }) => 
         }}
       >
         {cap.words.map((w, i) => {
-          const active = frame >= w.start && frame < w.end + 2;
+          const active = frame >= w.start && frame < w.end + 2 * u;
           const spoken = frame >= w.end;
           return (
             <span key={i} style={{ color: active ? GOLD : spoken ? "#fff" : "rgba(255,255,255,0.72)", transition: "none" }}>
@@ -142,15 +147,16 @@ const Subtitles: React.FC<{ tl: Timeline; frame: number }> = ({ tl, frame }) => 
 const EndCard: React.FC<{ tl: Timeline; frame: number }> = ({ tl, frame }) => {
   const cue = tl.cues.find((c) => c.endCard);
   if (!cue || frame < cue.start) return null;
-  const k = interpolate(frame, [cue.start, cue.start + 30], [0, 1], clamp);
+  const k = interpolate(frame, [cue.start, cue.start + tl.fps], [0, 1], clamp);
+  const txt = tl.endCardText ?? { kicker: "BYRNE – FISCHER · 0–1", title: "The Game of the Century", subtitle: "New York · October 17, 1956" };
   return (
     <AbsoluteFill style={{ background: `rgba(0,0,0,${k * 0.55})`, alignItems: "center", justifyContent: "center", paddingBottom: 380 }}>
       <div style={{ opacity: k, transform: `scale(${0.94 + 0.06 * k})`, textAlign: "center" }}>
-        <div style={{ fontFamily: sans, fontWeight: 700, fontSize: 30, letterSpacing: 12, color: GOLD }}>BYRNE – FISCHER · 0–1</div>
+        <div style={{ fontFamily: sans, fontWeight: 700, fontSize: 28, letterSpacing: 3, lineHeight: 1.6, color: GOLD, padding: "0 80px" }}>{txt.kicker}</div>
         <div style={{ fontFamily: serif, fontWeight: 900, fontSize: 118, color: "#fff", lineHeight: 1.02, marginTop: 24, textShadow: "0 10px 50px #000" }}>
-          The Game<br />of the Century
+          {txt.title}
         </div>
-        <div style={{ fontFamily: sans, fontWeight: 600, fontSize: 34, color: "rgba(255,255,255,0.75)", marginTop: 30 }}>New York · October 17, 1956</div>
+        <div style={{ fontFamily: sans, fontWeight: 600, fontSize: 34, color: "rgba(255,255,255,0.75)", marginTop: 30, padding: "0 60px", letterSpacing: 3 }}>{txt.subtitle}</div>
       </div>
     </AbsoluteFill>
   );
@@ -158,8 +164,8 @@ const EndCard: React.FC<{ tl: Timeline; frame: number }> = ({ tl, frame }) => {
 
 export const Overlay: React.FC<{ tl: Timeline }> = ({ tl }) => {
   const frame = useCurrentFrame();
-  const fadeIn = interpolate(frame, [0, 18], [1, 0], clamp);
-  const fadeOut = interpolate(frame, [tl.durationInFrames - 20, tl.durationInFrames - 1], [0, 1], clamp);
+  const fadeIn = interpolate(frame, [0, 18 * (tl.fps / 30)], [1, 0], clamp);
+  const fadeOut = interpolate(frame, [tl.durationInFrames - 20 * (tl.fps / 30), tl.durationInFrames - 1], [0, 1], clamp);
   return (
     <AbsoluteFill>
       <Grade />

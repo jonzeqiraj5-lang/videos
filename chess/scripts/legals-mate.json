@@ -1,0 +1,409 @@
+{
+  "title": "Legal's Mate",
+  "subtitle": "The deadliest trap in chess",
+  "pgn": "legals-mate.pgn",
+  "theme": "green",
+  "fps": 60,
+  "duration": 90,
+  "voice": "bm_george",
+  "lang": "en-gb",
+  "speed": 1.05,
+  "players": {
+    "white": "White",
+    "whiteSub": "Sire de Legall",
+    "black": "Black",
+    "blackSub": "Saint Brie"
+  },
+  "endCard": {
+    "kicker": "1. e4 e5 2. Nf3 d6 3. Bc4 Bg4 4. Nc3 g6 5. Nxe5 Bxd1 6. Bxf7+ Ke7 7. Nd5#",
+    "title": "LEGAL'S MATE",
+    "subtitle": "THE QUEEN SACRIFICE THAT ENDS THE GAME"
+  },
+  "pacing": {
+    "introLead": 0.5,
+    "cueGap": 0.35,
+    "plyGap": 0.3,
+    "narrDelay": 0.15,
+    "shotTransition": 1.6,
+    "tail": 0.5
+  },
+  "pronunciations": {
+    "Legal's": "Lay-gahl's",
+    "Legall": "Lay-gahl",
+    "Brie": "Bree"
+  },
+  "cues": [
+    {
+      "id": "hook-1",
+      "at": 0,
+      "section": "intro",
+      "title": true,
+      "shot": "intro",
+      "text": "Black wins White's queen on move five."
+    },
+    {
+      "id": "hook-2",
+      "section": "intro",
+      "text": "Two moves later, Black is checkmated. This is Legal's Mate."
+    },
+    {
+      "id": "op-1",
+      "at": 8,
+      "section": "opening",
+      "moves": [
+        "e4",
+        "e5",
+        "Nf3",
+        "d6"
+      ],
+      "shot": {
+        "dist": 15,
+        "elev": 50,
+        "az": 14,
+        "drift": 1.5
+      },
+      "text": "Named after the French master Sire de Legall, it starts quietly."
+    },
+    {
+      "id": "op-2",
+      "section": "opening",
+      "moves": [
+        "Bc4"
+      ],
+      "shot": {
+        "focus": "d5",
+        "dist": 10,
+        "elev": 44,
+        "az": -20,
+        "drift": 2
+      },
+      "arrows": [
+        [
+          "c4",
+          "f7",
+          "gold"
+        ]
+      ],
+      "highlights": [
+        [
+          "f7",
+          "gold"
+        ]
+      ],
+      "text": "White's bishop aims at f7, the weakest square near Black's king."
+    },
+    {
+      "id": "op-3",
+      "section": "opening",
+      "moves": [
+        "Bg4"
+      ],
+      "arrows": [
+        [
+          "g4",
+          "d1",
+          "red"
+        ]
+      ],
+      "highlights": [
+        [
+          "f3",
+          "red"
+        ],
+        [
+          "d1",
+          "red"
+        ]
+      ],
+      "text": "Black pins the knight against White's queen."
+    },
+    {
+      "id": "op-4",
+      "section": "opening",
+      "moves": [
+        "Nc3",
+        "g6"
+      ],
+      "shot": {
+        "dist": 14,
+        "elev": 52,
+        "az": 10,
+        "drift": 1.5
+      },
+      "text": "White develops, and Black plays a slow pawn move."
+    },
+    {
+      "id": "sac-1",
+      "at": 25,
+      "section": "suspense",
+      "sfx": "whoosh",
+      "shot": {
+        "focus": "e2",
+        "dist": 7.5,
+        "elev": 34,
+        "az": 25,
+        "drift": 2.5
+      },
+      "arrows": [
+        [
+          "g4",
+          "d1",
+          "red"
+        ]
+      ],
+      "highlights": [
+        [
+          "f3",
+          "red"
+        ],
+        [
+          "d1",
+          "red"
+        ]
+      ],
+      "text": "The knight on f3 is pinned. If it moves, the white queen hangs."
+    },
+    {
+      "id": "sac-2",
+      "section": "suspense",
+      "moves": [
+        "Nxe5"
+      ],
+      "speed": 0.45,
+      "shot": {
+        "focus": "e4",
+        "dist": 8.5,
+        "elev": 36,
+        "az": -15,
+        "drift": 2
+      },
+      "badge": "5. Nxe5!",
+      "sfx": "hit",
+      "text": "White moves it anyway. Knight takes e5!"
+    },
+    {
+      "id": "sac-3",
+      "section": "suspense",
+      "pause": 0.6,
+      "highlights": [
+        [
+          "d1",
+          "gold"
+        ]
+      ],
+      "arrows": [
+        [
+          "g4",
+          "d1",
+          "red"
+        ]
+      ],
+      "text": "The queen is offered on a plate. Black sees a free queen, and grabs it."
+    },
+    {
+      "id": "sac-4",
+      "section": "be6",
+      "moves": [
+        "Bxd1"
+      ],
+      "speed": 0.4,
+      "shot": {
+        "focus": "d2",
+        "dist": 6.8,
+        "elev": 38,
+        "az": 30,
+        "drift": 3
+      },
+      "badge": "5… Bxd1??",
+      "sfx": "boom",
+      "pause": 0.4,
+      "text": "Bishop takes d1. The queen is gone."
+    },
+    {
+      "id": "tac-1",
+      "at": 43,
+      "section": "windmill",
+      "shot": {
+        "dist": 13.5,
+        "elev": 58,
+        "az": 190,
+        "drift": 2
+      },
+      "text": "But taking the queen is a fatal mistake. White has mate in two."
+    },
+    {
+      "id": "tac-2",
+      "section": "windmill",
+      "shot": {
+        "focus": "e6",
+        "dist": 8,
+        "elev": 40,
+        "az": 200,
+        "drift": 3
+      },
+      "arrows": [
+        [
+          "c4",
+          "f7",
+          "gold"
+        ],
+        [
+          "e5",
+          "f7",
+          "gold"
+        ]
+      ],
+      "highlights": [
+        [
+          "f7",
+          "red"
+        ]
+      ],
+      "text": "Look at f7. The bishop and the knight on e5 both strike at it."
+    },
+    {
+      "id": "tac-3",
+      "section": "windmill",
+      "moves": [
+        "Bxf7+"
+      ],
+      "speed": 0.6,
+      "shot": {
+        "focus": "e6",
+        "dist": 8.5,
+        "elev": 46,
+        "az": 165,
+        "drift": 3
+      },
+      "badge": "6. Bxf7+",
+      "highlights": [
+        [
+          "e8",
+          "red"
+        ]
+      ],
+      "text": "Bishop takes f7. Check!"
+    },
+    {
+      "id": "tac-4",
+      "section": "windmill",
+      "arrows": [
+        [
+          "e5",
+          "f7",
+          "gold"
+        ]
+      ],
+      "highlights": [
+        [
+          "e7",
+          "gold"
+        ]
+      ],
+      "text": "The king cannot take back: the knight on e5 guards the bishop. King e7 is forced."
+    },
+    {
+      "id": "tac-5",
+      "section": "windmill",
+      "moves": [
+        "Ke7"
+      ],
+      "speed": 0.8,
+      "text": "So the king steps forward."
+    },
+    {
+      "id": "tac-6",
+      "section": "windmill",
+      "shot": {
+        "focus": "d4",
+        "dist": 9,
+        "elev": 42,
+        "az": -30,
+        "drift": 3
+      },
+      "arrows": [
+        [
+          "c3",
+          "d5",
+          "green"
+        ]
+      ],
+      "highlights": [
+        [
+          "d5",
+          "green"
+        ]
+      ],
+      "text": "And now the last minor piece joins the attack."
+    },
+    {
+      "id": "mate-1",
+      "at": 68,
+      "section": "mate",
+      "moves": [
+        "Nd5#"
+      ],
+      "speed": 0.35,
+      "shot": {
+        "focus": "e6",
+        "dist": 8,
+        "elev": 38,
+        "az": 155,
+        "drift": 3
+      },
+      "badge": "7. Nd5#",
+      "sfx": "mate",
+      "pause": 0.5,
+      "text": "Knight to d5. Checkmate!"
+    },
+    {
+      "id": "mate-2",
+      "section": "mate",
+      "shot": {
+        "focus": "e6",
+        "dist": 9,
+        "elev": 62,
+        "az": 195,
+        "drift": 2
+      },
+      "highlights": [
+        [
+          "e7",
+          "red"
+        ],
+        [
+          "e6",
+          "gold"
+        ],
+        [
+          "e8",
+          "gold"
+        ],
+        [
+          "f6",
+          "gold"
+        ],
+        [
+          "d7",
+          "gold"
+        ]
+      ],
+      "arrows": [
+        [
+          "d5",
+          "e7",
+          "red"
+        ]
+      ],
+      "text": "The knight gives check. The bishop covers e6 and e8, the knights cover f6 and d7, and Black's own pieces block every other square."
+    },
+    {
+      "id": "outro-1",
+      "at": 82,
+      "section": "outro",
+      "shot": "finale",
+      "endCard": true,
+      "text": "Two knights and a bishop beat a queen. Never grab a queen without asking why it is free."
+    }
+  ]
+}

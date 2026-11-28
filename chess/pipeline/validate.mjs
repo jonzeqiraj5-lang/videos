@@ -7,9 +7,9 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const pgn = readFileSync(join(ROOT, "game.pgn"), "utf8");
 const NAME = process.argv[2] || "sacrifice";
 const script = JSON.parse(readFileSync(join(ROOT, "scripts", `${NAME}.json`), "utf8"));
+const pgn = readFileSync(join(ROOT, script.pgn ?? "game.pgn"), "utf8");
 const START = script.startAfter ?? 0;
 
 const fail = (msg) => {
@@ -27,7 +27,12 @@ try {
 }
 const history = game.history({ verbose: true });
 const headers = game.getHeaders();
+const GAME = headers.White === "Donald Byrne" ? "byrne-fischer" : headers.Event === "Legal's Mate" ? "legal" : "other";
+if (!game.isCheckmate()) fail("final position is not checkmate");
+ok(`PGN parsed: ${headers.White} vs ${headers.Black}, ${headers.Date}, ${history.length} plies`);
+ok("every move is legal (replayed by chess.js) and the game ends in checkmate");
 
+if (GAME === "byrne-fischer") {
 if (history.length !== 82) fail(`expected 82 plies, got ${history.length}`);
 if (headers.Result !== "0-1") fail(`unexpected result ${headers.Result}`);
 if (!game.isCheckmate()) fail("final position is not checkmate");
@@ -41,6 +46,7 @@ for (const [ply, san] of Object.entries(expectAt)) {
   if (history[ply - 1].san !== san) fail(`ply ${ply} is ${history[ply - 1].san}, expected ${san}`);
 }
 ok("key moves are at their historical move numbers (11…Na4, 17…Be6, 18.Bxb6, 18…Bxc4+, windmill, 41…Rc2#)");
+}
 
 // ---------- 2. Track piece identities through the game ----------
 const replay = new Chess();
@@ -115,7 +121,9 @@ const checkers = (pos) => {
 };
 const claim = (cond, text) => (cond ? ok(`claim: ${text}`) : fail(`narration claim is false: ${text}`));
 
-let p = posAfter(32);
+let p;
+if (GAME === "byrne-fischer") {
+p = posAfter(32);
 claim(p.attackers("b6", "w").includes("c5"), "after 16…Rfe8+ the black queen on b6 is attacked by the bishop on c5");
 p = posAfter(34);
 claim(p.attackers("c4", "b").includes("e6"), "17…Be6 attacks the white bishop on c4");
@@ -147,6 +155,34 @@ claim(p.isCheckmate() && checkers(p).join() === "c2", "41…Rc2# is mate by the 
 claim(p.attackers("c2", "b").includes("b3"), "the rook on c2 is protected by the bishop on b3");
 claim(p.attackers("b1", "b").join() === "c3" && p.attackers("d1", "b").join() === "c3", "the knight covers b1 and d1");
 claim(p.attackers("b2", "b").join() === "c2" && p.attackers("d2", "b").join() === "c2", "the rook covers b2 and d2");
+
+}
+
+if (GAME === "legal") {
+  const line = history.map((m) => m.san).join(" ");
+  claim(line === "e4 e5 Nf3 d6 Bc4 Bg4 Nc3 g6 Nxe5 Bxd1 Bxf7+ Ke7 Nd5#", `move order is the classic Legal's Mate: ${line}`);
+  p = posAfter(5);
+  claim(p.attackers("f7", "w").includes("c4"), "3.Bc4 aims at f7");
+  p = posAfter(6);
+  claim(p.get("f3")?.type === "n" && !p.get("e2") && p.get("d1")?.type === "q", "3…Bg4 pins the f3 knight to the queen on d1");
+  p = posAfter(9);
+  claim(p.attackers("d1", "b").includes("g4"), "after 5.Nxe5 the white queen on d1 is attacked by the bishop");
+  p = posAfter(10);
+  claim(["c4", "e5"].every((s) => p.attackers("f7", "w").includes(s)), "after 5…Bxd1 the bishop on c4 and knight on e5 both hit f7");
+  claim(new Chess(p.fen()).moves().includes("Bxf7+"), "Bxf7+ is available");
+  p = posAfter(11);
+  claim(p.moves().join() === "Ke7", "after 6.Bxf7+ the only legal move is Ke7");
+  claim(p.attackers("f7", "w").includes("e5"), "the king cannot take on f7 because the e5 knight defends it");
+  p = posAfter(13);
+  claim(p.isCheckmate() && checkers(p).join() === "d5", "7.Nd5# is mate by the knight on d5");
+  const att = (sq) => p.attackers(sq, "w").sort().join();
+  claim(att("e6") === "f7" && att("e8") === "f7", "the bishop on f7 covers e6 and e8");
+  claim(att("f6") === "d5", "the knight on d5 covers f6");
+  claim(att("d7") === "e5" && att("f7") === "e5", "the knight on e5 covers d7 and protects the bishop on f7");
+  claim(["d8", "f8", "d6"].every((s) => p.get(s)?.color === "b"), "Black's own queen, bishop and pawn block d8, f8 and d6");
+  const wq = p.board().flat().filter((c) => c && c.color === "w" && c.type === "q").length;
+  claim(wq === 0, "White mates without a queen, using two knights and a bishop");
+}
 
 // ---------- 5. Write output ----------
 const outDir = join(ROOT, "build", NAME);

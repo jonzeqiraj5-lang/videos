@@ -53,6 +53,9 @@ export type Timeline = {
   name: string;
   title: string;
   subtitle: string;
+  theme: "wood" | "green";
+  players: { white: string; whiteSub: string; black: string; blackSub: string } | null;
+  endCardText: { kicker?: string; title: string; subtitle?: string } | null;
   fps: number;
   durationInFrames: number;
   headers: Record<string, string>;

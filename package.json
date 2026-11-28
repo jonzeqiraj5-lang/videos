@@ -17,7 +17,9 @@
     "chess:build": "node chess/pipeline/build.mjs sacrifice",
     "chess:render": "remotion render BishopSacrifice out/fischer-queen-sacrifice.mp4 --gl=angle",
     "chess:build:full": "node chess/pipeline/build.mjs full-game",
-    "chess:render:full": "remotion render GameOfTheCentury out/game-of-the-century.mp4 --gl=angle"
+    "chess:render:full": "remotion render GameOfTheCentury out/game-of-the-century.mp4 --gl=angle",
+    "chess:build:legal": "node chess/pipeline/build.mjs legals-mate",
+    "chess:render:legal": "remotion render LegalsMate out/legals-mate.mp4 --gl=angle"
   },
   "dependencies": {
     "@react-three/fiber": "9.8.2",

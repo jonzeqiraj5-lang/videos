@@ -86,6 +86,7 @@ A cinematic 3D chess pipeline (Remotion + three.js) with an AI narrator, synced 
 
 | Composition | Script | Length |
 |---|---|---|
+| `LegalsMate` | `chess/scripts/legals-mate.json` | exactly 90 s at 60 fps, Chess.com green board: the Legal's Mate trap |
 | `BishopSacrifice` | `chess/scripts/sacrifice.json` | 20 s: 17…Be6!!, the windmill, and why the queen sacrifice wins |
 | `GameOfTheCentury` | `chess/scripts/full-game.json` | full game, about 6 min |
 
@@ -107,4 +108,4 @@ Python setup: `python3 -m venv .venv && .venv/bin/pip install -r chess/requireme
 
 ## Editing a video
 
-Edit `chess/scripts/*.json`. Each cue has narration `text`, optional `moves` (must be the real SAN moves in order, or validation fails), `shot` (camera preset or `{focus, dist, elev, az, drift}`), `arrows`, `highlights`, `badge`, `sfx`, `speed` (below 1 means slow motion) and `pause`. Words in `pronunciations` are respelled for the voice only; subtitles keep the real spelling. `startAfter` starts the clip from a later position in the game.
+Edit `chess/scripts/*.json`. Each cue has narration `text`, optional `moves` (must be the real SAN moves in order, or validation fails), `shot` (camera preset or `{focus, dist, elev, az, drift}`), `arrows`, `highlights`, `badge`, `sfx`, `speed` (below 1 means slow motion) and `pause`. Words in `pronunciations` are respelled for the voice only; subtitles keep the real spelling. `startAfter` starts the clip from a later position in the game. Other script options: `pgn` (which game file), `theme` (`wood` or `green`), `fps`, `duration` (exact total length in seconds), per-cue `at` (pin a section to an exact second), `players` and `endCard` text.

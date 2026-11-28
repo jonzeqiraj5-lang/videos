@@ -8,9 +8,9 @@ import { fileURLToPath } from "node:url";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const NAME = process.argv[2] || "sacrifice";
 const OUT = join(ROOT, "..", "src", "GameOfTheCentury", "data", `${NAME}.json`);
-const FPS = 30;
 
 const script = JSON.parse(readFileSync(join(ROOT, "scripts", `${NAME}.json`), "utf8"));
+const FPS = script.fps ?? 30;
 const BUILD = join(ROOT, "build", NAME);
 const { pieces, plies, headers, startAfter } = JSON.parse(readFileSync(join(BUILD, "moves.json"), "utf8"));
 const narration = JSON.parse(readFileSync(join(BUILD, "narration.json"), "utf8"));
@@ -68,7 +68,11 @@ const voice = [];
 const sections = [];
 
 script.cues.forEach((cue, i) => {
-  const start = i === 0 ? 0 : t;
+  let start = i === 0 ? 0 : t;
+  if (cue.at !== undefined) {
+    if (start > cue.at + 0.05) console.warn(`  ! cue "${cue.id}" planned at ${cue.at}s but previous content runs to ${start.toFixed(2)}s`);
+    start = Math.max(start, cue.at);
+  }
   const speed = cue.speed ?? 1;
   const moveTime = PLY_TIME / speed;
   const gap = PLY_GAP / Math.min(1, speed);
@@ -127,7 +131,13 @@ script.cues.forEach((cue, i) => {
   t = end;
 });
 
-const durationInFrames = f(t + OUTRO_TAIL);
+let durationInFrames = f(t + OUTRO_TAIL);
+if (script.duration) {
+  if (t > script.duration + 0.01) throw new Error(`content runs ${t.toFixed(2)}s, longer than duration ${script.duration}s`);
+  durationInFrames = f(script.duration);
+  cues[cues.length - 1].end = durationInFrames;
+  sections[sections.length - 1].end = durationInFrames;
+}
 
 // Merge consecutive cues with the same section into music sections
 const music = [];
@@ -140,6 +150,9 @@ for (const s of sections) {
 const timeline = {
   name: NAME,
   title: script.title,
+  theme: script.theme ?? "wood",
+  players: script.players ?? null,
+  endCardText: script.endCard ?? null,
   subtitle: script.subtitle,
   fps: FPS,
   durationInFrames,
