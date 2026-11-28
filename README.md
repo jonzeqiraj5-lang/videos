@@ -77,3 +77,34 @@ GitHub Actions renders a 15–60 s video in a few minutes. For many videos or ve
 ## License note
 
 Remotion is free for individuals and small companies (≤3 employees); larger companies need a [company license](https://www.remotion.pro/license).
+
+---
+
+# 3D Chess Videos — Byrne vs Fischer, 1956
+
+A cinematic 3D chess pipeline (Remotion + three.js) with an AI narrator, synced subtitles, original music and sound effects.
+
+| Composition | Script | Length |
+|---|---|---|
+| `BishopSacrifice` | `chess/scripts/sacrifice.json` | 20 s: 17…Be6!!, the windmill, and why the queen sacrifice wins |
+| `GameOfTheCentury` | `chess/scripts/full-game.json` | full game, about 6 min |
+
+**Render in the cloud:** Actions → **Render 3D chess video** → Run workflow → pick the video. Tick **rebuild** if you edited a script. Download the MP4 from the run's Artifacts. The 20 s clip takes roughly 15–30 min on a GitHub runner, because 3D is rendered on the CPU.
+
+## Pipeline
+
+```bash
+npm run chess:build     # 1-4 below for the 20 s clip   (chess:build:full for the whole game)
+npm run chess:render    # -> out/fischer-queen-sacrifice.mp4
+```
+
+1. **`validate.mjs`** loads `chess/game.pgn` (from Wikipedia's article on the game), replays every move with **chess.js**, checks that the script's moves match the real game in order, and fact-checks the narrator's claims against the board, e.g. "20…Nxd4+ is a discovered check from c4".
+2. **`tts.py`** generates the narration with **Kokoro** (an open-source neural TTS model, voice `bm_george`), running locally. **No API key or account is needed.** The model (~330 MB) downloads from huggingface.co on first run. Unchanged lines are cached.
+3. **`timeline.mjs`** builds a frame-accurate timeline from the move timing, camera shots, arrows, highlights and word-level subtitle timing.
+4. **`mix.py`** mixes the narration with procedurally generated cinematic music (no licensing issues) and sound effects (piece clacks, captures, checks, impacts). It ducks the music by about 13 dB while the narrator speaks and masters to about -14 LUFS (TikTok loudness).
+
+Python setup: `python3 -m venv .venv && .venv/bin/pip install -r chess/requirements.txt`
+
+## Editing a video
+
+Edit `chess/scripts/*.json`. Each cue has narration `text`, optional `moves` (must be the real SAN moves in order, or validation fails), `shot` (camera preset or `{focus, dist, elev, az, drift}`), `arrows`, `highlights`, `badge`, `sfx`, `speed` (below 1 means slow motion) and `pause`. Words in `pronunciations` are respelled for the voice only; subtitles keep the real spelling. `startAfter` starts the clip from a later position in the game.

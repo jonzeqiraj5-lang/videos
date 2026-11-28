@@ -1,4 +1,5 @@
 import { Composition } from "remotion";
+import { BishopSacrifice, GameOfTheCentury, timelines } from "./GameOfTheCentury";
 import { FPS, HEIGHT, WIDTH } from "./config";
 import { TikTokVideo } from "./TikTokVideo";
 import { calculateTikTokMetadata } from "./TikTokVideo/timing";
@@ -6,6 +7,7 @@ import { tiktokSchema, defaultTikTokProps } from "./TikTokVideo/schema";
 
 export const RemotionRoot: React.FC = () => {
   return (
+    <>
     <Composition
       id="TikTokVideo"
       component={TikTokVideo}
@@ -18,5 +20,22 @@ export const RemotionRoot: React.FC = () => {
       defaultProps={defaultTikTokProps}
       calculateMetadata={calculateTikTokMetadata}
     />
+    <Composition
+      id="BishopSacrifice"
+      component={BishopSacrifice}
+      width={WIDTH}
+      height={HEIGHT}
+      fps={timelines.sacrifice.fps}
+      durationInFrames={timelines.sacrifice.durationInFrames}
+    />
+    <Composition
+      id="GameOfTheCentury"
+      component={GameOfTheCentury}
+      width={WIDTH}
+      height={HEIGHT}
+      fps={timelines.fullGame.fps}
+      durationInFrames={timelines.fullGame.durationInFrames}
+    />
+    </>
   );
 };

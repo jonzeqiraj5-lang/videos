@@ -13,19 +13,28 @@
     "render:props": "node scripts/render.mjs",
     "still": "remotion still TikTokVideo out/thumbnail.png --frame=45",
     "browser:ensure": "remotion browser ensure",
-    "upgrade": "remotion upgrade"
+    "upgrade": "remotion upgrade",
+    "chess:build": "node chess/pipeline/build.mjs sacrifice",
+    "chess:render": "remotion render BishopSacrifice out/fischer-queen-sacrifice.mp4 --gl=angle",
+    "chess:build:full": "node chess/pipeline/build.mjs full-game",
+    "chess:render:full": "remotion render GameOfTheCentury out/game-of-the-century.mp4 --gl=angle"
   },
   "dependencies": {
+    "@react-three/fiber": "9.8.2",
     "@remotion/cli": "4.0.547",
     "@remotion/fonts": "4.0.547",
+    "@remotion/three": "4.0.547",
     "@remotion/zod-types": "4.0.547",
+    "chess.js": "1.4.0",
     "react": "19.2.0",
     "react-dom": "19.2.0",
     "remotion": "4.0.547",
+    "three": "0.187.0",
     "zod": "4.6.7"
   },
   "devDependencies": {
     "@types/react": "19.2.2",
+    "@types/three": "0.187.0",
     "typescript": "5.9.3"
   }
 }

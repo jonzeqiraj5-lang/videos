@@ -1,0 +1,884 @@
+{
+  "title": "The Game of the Century",
+  "subtitle": "Donald Byrne vs Bobby Fischer · New York 1956",
+  "voice": "bm_george",
+  "lang": "en-gb",
+  "speed": 0.92,
+  "pronunciations": {
+    "Byrne's": "Burn's",
+    "Byrne": "Burn",
+    "Grünfeld": "Groonfeld",
+    "Kmoch": "Kuhmokh"
+  },
+  "cues": [
+    {
+      "id": "title",
+      "section": "intro",
+      "shot": "intro",
+      "title": true,
+      "text": "New York City. October, 1956."
+    },
+    {
+      "id": "intro-2",
+      "section": "intro",
+      "text": "At the Rosenwald tournament, Donald Byrne, one of America's leading masters, sits down against a thirteen-year-old boy."
+    },
+    {
+      "id": "intro-3",
+      "section": "intro",
+      "shot": "blackSide",
+      "text": "His name is Bobby Fischer."
+    },
+    {
+      "id": "intro-4",
+      "section": "intro",
+      "shot": "overview",
+      "pause": 0.4,
+      "text": "What happens next will be called the Game of the Century."
+    },
+    {
+      "id": "op-1",
+      "section": "opening",
+      "moves": [
+        "Nf3",
+        "Nf6",
+        "c4",
+        "g6"
+      ],
+      "text": "Byrne opens quietly with knight f3 and c4. Fischer answers with a flexible, hypermodern setup."
+    },
+    {
+      "id": "op-2",
+      "section": "opening",
+      "moves": [
+        "Nc3",
+        "Bg7",
+        "d4",
+        "O-O"
+      ],
+      "shot": "kingsideBlack",
+      "text": "He develops his bishop on the long diagonal at g7, and castles early, tucking his king away to safety."
+    },
+    {
+      "id": "op-3",
+      "section": "opening",
+      "moves": [
+        "Bf4",
+        "d5"
+      ],
+      "shot": "overview",
+      "text": "With d5, the game becomes a Grünfeld Defense."
+    },
+    {
+      "id": "op-4",
+      "section": "opening",
+      "moves": [
+        "Qb3",
+        "dxc4"
+      ],
+      "shot": "centerLow",
+      "text": "Byrne's queen jumps to b3, pressing on d5. Fischer gives up the center, and lures the queen forward."
+    },
+    {
+      "id": "op-5",
+      "section": "opening",
+      "moves": [
+        "Qxc4",
+        "c6",
+        "e4",
+        "Nbd7"
+      ],
+      "text": "Byrne builds a big center with e4, while Fischer develops calmly."
+    },
+    {
+      "id": "op-6",
+      "section": "opening",
+      "moves": [
+        "Rd1",
+        "Nb6",
+        "Qc5",
+        "Bg4"
+      ],
+      "shot": "overview",
+      "highlights": [
+        [
+          "c5",
+          "red"
+        ]
+      ],
+      "text": "The white queen wanders to c5, an exposed square. Fischer's bishop strikes at the knight on f3."
+    },
+    {
+      "id": "op-7",
+      "section": "opening",
+      "moves": [
+        "Bg5"
+      ],
+      "shot": "whiteKing",
+      "highlights": [
+        [
+          "e1",
+          "red"
+        ]
+      ],
+      "badge": "11. Bg5?",
+      "text": "But here Byrne makes a subtle mistake. Bishop g5 ignores his development, and his king is still stuck in the center."
+    },
+    {
+      "id": "na4-1",
+      "section": "na4",
+      "moves": [
+        "Na4"
+      ],
+      "speed": 0.6,
+      "shot": {
+        "focus": "b4",
+        "dist": 8,
+        "elev": 38,
+        "az": -35,
+        "drift": 2
+      },
+      "badge": "11… Na4!!",
+      "sfx": "hit",
+      "text": "Fischer replies with a bombshell. Knight to a4!"
+    },
+    {
+      "id": "na4-2",
+      "section": "na4",
+      "arrows": [
+        [
+          "c3",
+          "a4",
+          "white"
+        ],
+        [
+          "f6",
+          "e4",
+          "gold"
+        ]
+      ],
+      "text": "The knight can simply be captured. But if Byrne takes it, Fischer smashes the center with knight takes e4, and every line favours Black."
+    },
+    {
+      "id": "na4-3",
+      "section": "opening",
+      "moves": [
+        "Qa3",
+        "Nxc3"
+      ],
+      "shot": "overview",
+      "text": "Byrne wisely declines, and Fischer trades off the knight on c3."
+    },
+    {
+      "id": "na4-4",
+      "section": "opening",
+      "moves": [
+        "bxc3",
+        "Nxe4"
+      ],
+      "shot": "centerLow",
+      "badge": "13… Nxe4!",
+      "highlights": [
+        [
+          "e1",
+          "red"
+        ]
+      ],
+      "text": "Then he gives up material again. Knight takes e4, opening the e-file against the white king."
+    },
+    {
+      "id": "mid-1",
+      "section": "opening",
+      "moves": [
+        "Bxe7",
+        "Qb6"
+      ],
+      "arrows": [
+        [
+          "e7",
+          "f8",
+          "white"
+        ]
+      ],
+      "text": "Byrne snaps up the e7 pawn and attacks Fischer's rook. Fischer ignores the threat and brings his queen to b6."
+    },
+    {
+      "id": "mid-2",
+      "section": "opening",
+      "moves": [
+        "Bc4",
+        "Nxc3"
+      ],
+      "shot": "overview",
+      "arrows": [
+        [
+          "c3",
+          "d1",
+          "gold"
+        ]
+      ],
+      "text": "Byrne develops his bishop. Fischer's knight lands on c3 once more, attacking the rook on d1."
+    },
+    {
+      "id": "mid-3",
+      "section": "tension",
+      "moves": [
+        "Bc5",
+        "Rfe8+"
+      ],
+      "arrows": [
+        [
+          "c5",
+          "b6",
+          "red"
+        ]
+      ],
+      "text": "Byrne attacks the black queen with bishop c5. Fischer answers with a rook check on the e-file."
+    },
+    {
+      "id": "mid-4",
+      "section": "tension",
+      "moves": [
+        "Kf1"
+      ],
+      "shot": "whiteKing",
+      "text": "The king must step to f1. Now Fischer's queen is attacked, and the masters watching believed Black was lost."
+    },
+    {
+      "id": "sus-1",
+      "section": "suspense",
+      "shot": {
+        "focus": "b6",
+        "dist": 4.6,
+        "elev": 30,
+        "az": 200,
+        "drift": 3
+      },
+      "highlights": [
+        [
+          "b6",
+          "red"
+        ]
+      ],
+      "arrows": [
+        [
+          "c5",
+          "b6",
+          "red"
+        ]
+      ],
+      "sfx": "whoosh",
+      "text": "Look at the queen on b6. It is under attack by the bishop on c5."
+    },
+    {
+      "id": "sus-2",
+      "section": "suspense",
+      "highlights": [
+        [
+          "b6",
+          "red"
+        ]
+      ],
+      "arrows": [
+        [
+          "c5",
+          "b6",
+          "red"
+        ]
+      ],
+      "text": "Any normal player would save the queen. Retreating it seems obvious."
+    },
+    {
+      "id": "sus-3",
+      "section": "suspense",
+      "shot": {
+        "focus": "d6",
+        "dist": 7.5,
+        "elev": 22,
+        "az": 165,
+        "drift": -2
+      },
+      "text": "But Fischer is thirteen, and he is not a normal player."
+    },
+    {
+      "id": "sus-4",
+      "section": "suspense",
+      "pause": 0.9,
+      "text": "Instead, he does something unthinkable."
+    },
+    {
+      "id": "be6-1",
+      "section": "be6",
+      "moves": [
+        "Be6"
+      ],
+      "speed": 0.28,
+      "shot": {
+        "focus": "e6",
+        "dist": 5.2,
+        "elev": 26,
+        "az": 150,
+        "drift": 4
+      },
+      "badge": "17… Be6!!",
+      "sfx": "boom",
+      "pause": 0.8,
+      "text": "Bishop to e6!"
+    },
+    {
+      "id": "be6-2",
+      "section": "be6",
+      "shot": {
+        "focus": "c6",
+        "dist": 8.5,
+        "elev": 40,
+        "az": 190,
+        "drift": 2
+      },
+      "highlights": [
+        [
+          "b6",
+          "gold"
+        ]
+      ],
+      "arrows": [
+        [
+          "c5",
+          "b6",
+          "red"
+        ]
+      ],
+      "text": "He leaves his queen hanging. Deliberately."
+    },
+    {
+      "id": "be6-3",
+      "section": "be6",
+      "arrows": [
+        [
+          "e6",
+          "c4",
+          "gold"
+        ]
+      ],
+      "highlights": [
+        [
+          "f1",
+          "red"
+        ],
+        [
+          "b6",
+          "gold"
+        ]
+      ],
+      "text": "The bishop now attacks White's bishop on c4, and prepares a storm of checks against the king on f1."
+    },
+    {
+      "id": "be6-4",
+      "section": "be6",
+      "shot": "overview",
+      "text": "Refusing the gift does not help. Taking the bishop on e6 instead even allows a smothered mate."
+    },
+    {
+      "id": "be6-5",
+      "section": "be6",
+      "pause": 0.3,
+      "text": "So Byrne takes the queen."
+    },
+    {
+      "id": "bxb6",
+      "section": "be6",
+      "moves": [
+        "Bxb6"
+      ],
+      "speed": 0.45,
+      "shot": {
+        "focus": "b6",
+        "dist": 5,
+        "elev": 34,
+        "az": 25,
+        "drift": 2
+      },
+      "badge": "18. Bxb6",
+      "sfx": "hit",
+      "pause": 1.3,
+      "text": "Bishop takes b6. The queen is gone."
+    },
+    {
+      "id": "bxc4-0",
+      "section": "be6",
+      "shot": {
+        "focus": "d4",
+        "dist": 9,
+        "elev": 45,
+        "az": 160,
+        "drift": -2
+      },
+      "text": "Fischer is now down a queen. But he has seen much further."
+    },
+    {
+      "id": "bxc4",
+      "section": "windmill",
+      "moves": [
+        "Bxc4+"
+      ],
+      "speed": 0.5,
+      "shot": {
+        "focus": "e3",
+        "dist": 7,
+        "elev": 35,
+        "az": 140,
+        "drift": 3
+      },
+      "badge": "18… Bxc4+!",
+      "sfx": "boom",
+      "arrows": [
+        [
+          "c4",
+          "f1",
+          "red"
+        ]
+      ],
+      "highlights": [
+        [
+          "f1",
+          "red"
+        ]
+      ],
+      "text": "Bishop takes c4. Check!"
+    },
+    {
+      "id": "brilliant",
+      "section": "windmill",
+      "text": "This is why the sacrifice is brilliant. Fischer's bishops, knight and rook now work together against the exposed white king."
+    },
+    {
+      "id": "wm-0",
+      "section": "windmill",
+      "shot": {
+        "focus": "e2",
+        "dist": 7.5,
+        "elev": 50,
+        "az": 175,
+        "drift": 3
+      },
+      "text": "Now watch the windmill."
+    },
+    {
+      "id": "wm-1",
+      "section": "windmill",
+      "moves": [
+        "Kg1",
+        "Ne2+"
+      ],
+      "speed": 0.75,
+      "arrows": [
+        [
+          "e2",
+          "g1",
+          "red"
+        ]
+      ],
+      "highlights": [
+        [
+          "g1",
+          "red"
+        ]
+      ],
+      "text": "The king steps to g1, and the knight jumps to e2. Check."
+    },
+    {
+      "id": "wm-2",
+      "section": "windmill",
+      "moves": [
+        "Kf1",
+        "Nxd4+"
+      ],
+      "speed": 0.75,
+      "arrows": [
+        [
+          "c4",
+          "f1",
+          "red"
+        ]
+      ],
+      "highlights": [
+        [
+          "f1",
+          "red"
+        ],
+        [
+          "d4",
+          "gold"
+        ]
+      ],
+      "text": "The king returns to f1. The knight leaves e2 and unmasks the bishop on c4. A discovered check, and the knight grabs the d4 pawn."
+    },
+    {
+      "id": "wm-3",
+      "section": "windmill",
+      "moves": [
+        "Kg1",
+        "Ne2+"
+      ],
+      "speed": 0.75,
+      "arrows": [
+        [
+          "e2",
+          "g1",
+          "red"
+        ]
+      ],
+      "highlights": [
+        [
+          "g1",
+          "red"
+        ]
+      ],
+      "text": "King to g1. Knight back to e2. Check again."
+    },
+    {
+      "id": "wm-4",
+      "section": "windmill",
+      "moves": [
+        "Kf1",
+        "Nc3+"
+      ],
+      "speed": 0.75,
+      "arrows": [
+        [
+          "c4",
+          "f1",
+          "red"
+        ],
+        [
+          "c3",
+          "d1",
+          "gold"
+        ]
+      ],
+      "highlights": [
+        [
+          "f1",
+          "red"
+        ]
+      ],
+      "text": "King to f1. Another discovered check, and the knight lands on c3, attacking the rook on d1."
+    },
+    {
+      "id": "wm-5",
+      "section": "windmill",
+      "shot": {
+        "focus": "e2",
+        "dist": 9,
+        "elev": 62,
+        "az": 200,
+        "drift": 6
+      },
+      "text": "Like the sails of a windmill, the knight spins around the white king. Every turn collects material, and White never gets a moment to breathe."
+    },
+    {
+      "id": "wm-6",
+      "section": "windmill",
+      "moves": [
+        "Kg1",
+        "axb6"
+      ],
+      "shot": {
+        "focus": "a5",
+        "dist": 8,
+        "elev": 30,
+        "az": -30,
+        "drift": 2
+      },
+      "badge": "23… axb6",
+      "arrows": [
+        [
+          "a8",
+          "a3",
+          "red"
+        ]
+      ],
+      "text": "Finally, Fischer takes back the bishop on b6. That also opens the a-file, so his rook on a8 attacks the white queen."
+    },
+    {
+      "id": "after-1",
+      "section": "after",
+      "moves": [
+        "Qb4",
+        "Ra4"
+      ],
+      "shot": "overview",
+      "arrows": [
+        [
+          "g7",
+          "c3",
+          "gold"
+        ],
+        [
+          "c3",
+          "a4",
+          "gold"
+        ],
+        [
+          "a4",
+          "b4",
+          "red"
+        ]
+      ],
+      "text": "The queen escapes to b4, but Fischer's rook hits it at once from a4. His pieces form a chain: the bishop guards the knight, and the knight guards the rook."
+    },
+    {
+      "id": "after-2",
+      "section": "after",
+      "moves": [
+        "Qxb6",
+        "Nxd1"
+      ],
+      "text": "Byrne grabs a pawn, and Fischer collects the rook on d1."
+    },
+    {
+      "id": "after-3",
+      "section": "after",
+      "shot": {
+        "focus": "d4",
+        "dist": 13,
+        "elev": 70,
+        "az": 0,
+        "drift": 2
+      },
+      "text": "For his queen, Fischer has won a rook, two bishops and a pawn. White's queen is alone against an army."
+    },
+    {
+      "id": "after-4",
+      "section": "after",
+      "text": "Byrne could have resigned here. Instead he played on to checkmate, as a courtesy to his young opponent's brilliance."
+    },
+    {
+      "id": "end-1",
+      "section": "endgame",
+      "moves": [
+        "h3",
+        "Rxa2",
+        "Kh2",
+        "Nxf2"
+      ],
+      "shot": "overview",
+      "text": "Byrne makes room for his king, while Fischer's rook and knight sweep up the a2 and f2 pawns."
+    },
+    {
+      "id": "end-2",
+      "section": "endgame",
+      "moves": [
+        "Re1",
+        "Rxe1",
+        "Qd8+",
+        "Bf8"
+      ],
+      "shot": "centerLow",
+      "text": "Byrne finally frees his rook, Fischer captures it, and a queen check changes nothing."
+    },
+    {
+      "id": "end-3",
+      "section": "endgame",
+      "moves": [
+        "Nxe1",
+        "Bd5",
+        "Nf3",
+        "Ne4"
+      ],
+      "text": "White recaptures, and Fischer's pieces regroup toward the center."
+    },
+    {
+      "id": "end-4",
+      "section": "endgame",
+      "moves": [
+        "Qb8",
+        "b5"
+      ],
+      "shot": "blackSide",
+      "text": "Every black piece and pawn is now protected. The white queen has nothing to attack."
+    },
+    {
+      "id": "end-5",
+      "section": "endgame",
+      "moves": [
+        "h4",
+        "h5",
+        "Ne5",
+        "Kg7"
+      ],
+      "arrows": [
+        [
+          "b8",
+          "f8",
+          "white"
+        ]
+      ],
+      "text": "Fischer's king steps to g7, breaking the pin on his bishop."
+    },
+    {
+      "id": "hunt-1",
+      "section": "hunt",
+      "moves": [
+        "Kg1",
+        "Bc5+"
+      ],
+      "shot": {
+        "focus": "e3",
+        "dist": 10,
+        "elev": 42,
+        "az": 20,
+        "drift": 4
+      },
+      "highlights": [
+        [
+          "g1",
+          "red"
+        ]
+      ],
+      "text": "Now the final hunt begins. Bishop c5. Check."
+    },
+    {
+      "id": "hunt-2",
+      "section": "hunt",
+      "moves": [
+        "Kf1",
+        "Ng3+",
+        "Ke1",
+        "Bb4+"
+      ],
+      "text": "Knight g3, check. Bishop b4, check. The white king is chased across the board."
+    },
+    {
+      "id": "hunt-3",
+      "section": "hunt",
+      "moves": [
+        "Kd1",
+        "Bb3+",
+        "Kc1",
+        "Ne2+"
+      ],
+      "shot": {
+        "focus": "c2",
+        "dist": 9,
+        "elev": 40,
+        "az": -20,
+        "drift": 3
+      },
+      "text": "Bishop b3, check. Knight e2, check."
+    },
+    {
+      "id": "hunt-4",
+      "section": "hunt",
+      "moves": [
+        "Kb1",
+        "Nc3+"
+      ],
+      "highlights": [
+        [
+          "b1",
+          "red"
+        ]
+      ],
+      "text": "Knight c3, check. The king can only go back to c1."
+    },
+    {
+      "id": "hunt-5",
+      "section": "hunt",
+      "moves": [
+        "Kc1"
+      ],
+      "pause": 0.6,
+      "text": "And then."
+    },
+    {
+      "id": "mate",
+      "section": "mate",
+      "moves": [
+        "Rc2#"
+      ],
+      "speed": 0.35,
+      "shot": {
+        "focus": "c2",
+        "dist": 5.5,
+        "elev": 30,
+        "az": -25,
+        "drift": 3
+      },
+      "badge": "41… Rc2#",
+      "sfx": "boom",
+      "highlights": [
+        [
+          "c1",
+          "red"
+        ]
+      ],
+      "pause": 1.0,
+      "text": "Rook to c2. Checkmate."
+    },
+    {
+      "id": "mate-2",
+      "section": "mate",
+      "shot": {
+        "focus": "c2",
+        "dist": 7,
+        "elev": 55,
+        "az": 10,
+        "drift": 2
+      },
+      "highlights": [
+        [
+          "c1",
+          "red"
+        ],
+        [
+          "b1",
+          "gold"
+        ],
+        [
+          "d1",
+          "gold"
+        ],
+        [
+          "b2",
+          "gold"
+        ],
+        [
+          "d2",
+          "gold"
+        ]
+      ],
+      "arrows": [
+        [
+          "c2",
+          "c1",
+          "red"
+        ],
+        [
+          "b3",
+          "c2",
+          "gold"
+        ]
+      ],
+      "text": "The rook is protected by the bishop on b3. The knight covers b1 and d1, and the rook covers b2 and d2. Every escape square is sealed."
+    },
+    {
+      "id": "outro-1",
+      "section": "outro",
+      "shot": "finale",
+      "text": "A thirteen-year-old had defeated one of America's best players, with one of the most beautiful combinations ever played."
+    },
+    {
+      "id": "outro-2",
+      "section": "outro",
+      "text": "Hans Kmoch named it the Game of the Century, and the name has stood ever since."
+    },
+    {
+      "id": "outro-3",
+      "section": "outro",
+      "endCard": true,
+      "pause": 2.5,
+      "text": "Sixteen years later, Bobby Fischer became world champion."
+    }
+  ]
+}
