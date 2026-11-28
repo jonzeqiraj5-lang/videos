@@ -1,0 +1,37 @@
+{
+  "hook": "3 habits that *changed* my life",
+  "hookDurationInSeconds": 2.5,
+  "scenes": [
+    {
+      "kicker": "Habit #1",
+      "emoji": "🌅",
+      "headline": "Wake up at the *same time* every day",
+      "body": "Your body loves a rhythm."
+    },
+    {
+      "kicker": "Habit #2",
+      "emoji": "📵",
+      "headline": "No phone for the *first hour*",
+      "body": "Own your morning before the feed does."
+    },
+    {
+      "kicker": "Habit #3",
+      "emoji": "🚶",
+      "headline": "Walk *10 minutes* after every meal",
+      "body": "Small steps, huge results."
+    }
+  ],
+  "defaultSceneDurationInSeconds": 3,
+  "ctaTitle": "Follow for *more*",
+  "ctaSubtitle": "New tips every day",
+  "handle": "@yourhandle",
+  "outroDurationInSeconds": 2.5,
+  "primaryColor": "#7C3AED",
+  "secondaryColor": "#DB2777",
+  "accentColor": "#FACC15",
+  "textColor": "#FFFFFF",
+  "music": "",
+  "musicVolume": 0.6,
+  "showProgressBar": true,
+  "showSafeZones": false
+}

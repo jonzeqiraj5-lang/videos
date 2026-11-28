@@ -1,0 +1,93 @@
+name: Render TikTok videos
+
+# Renders MP4s on GitHub's cloud runners — no laptop needed.
+#  - Manually: Actions tab -> "Render TikTok videos" -> Run workflow
+#  - Automatically: on every push that changes props/, src/ or public/
+# Download the finished MP4s from the run's "Artifacts" section.
+
+on:
+  workflow_dispatch:
+    inputs:
+      props_file:
+        description: "Props file to render (leave empty to render every props/*.json)"
+        required: false
+        default: ""
+      props_json:
+        description: "OR paste props JSON here (overrides props_file)"
+        required: false
+        default: ""
+  push:
+    paths:
+      - "props/**"
+      - "src/**"
+      - "public/**"
+      - "remotion.config.ts"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/render.yml"
+
+concurrency:
+  group: render-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install system fonts (emoji + fallbacks)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-noto-color-emoji fonts-noto-core
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Cache Remotion browser
+        uses: actions/cache@v4
+        with:
+          path: node_modules/.remotion
+          key: remotion-browser-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      - name: Download headless browser
+        run: npx remotion browser ensure
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Write inline props
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.props_json != '' }}
+        env:
+          PROPS_JSON: ${{ inputs.props_json }}
+        run: |
+          mkdir -p props-inline
+          printf '%s' "$PROPS_JSON" > props-inline/custom.json
+          node -e "JSON.parse(require('fs').readFileSync('props-inline/custom.json','utf8'))"
+
+      - name: Render
+        env:
+          PROPS_FILE: ${{ inputs.props_file }}
+          HAS_INLINE: ${{ github.event_name == 'workflow_dispatch' && inputs.props_json != '' }}
+        run: |
+          if [ "$HAS_INLINE" = "true" ]; then
+            node scripts/render.mjs props-inline/custom.json
+          elif [ -n "$PROPS_FILE" ]; then
+            node scripts/render.mjs "$PROPS_FILE"
+          else
+            node scripts/render.mjs
+          fi
+          ls -lh out
+
+      - name: Upload MP4s
+        uses: actions/upload-artifact@v4
+        with:
+          name: tiktok-videos-${{ github.run_number }}
+          path: out/
+          retention-days: 30

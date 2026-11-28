@@ -1,0 +1,31 @@
+{
+  "name": "videos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remotion project for animated 9:16 TikTok videos",
+  "type": "module",
+  "scripts": {
+    "dev": "remotion studio",
+    "studio": "remotion studio",
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit",
+    "render": "remotion render TikTokVideo out/video.mp4",
+    "render:props": "node scripts/render.mjs",
+    "still": "remotion still TikTokVideo out/thumbnail.png --frame=45",
+    "browser:ensure": "remotion browser ensure",
+    "upgrade": "remotion upgrade"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.547",
+    "@remotion/fonts": "4.0.547",
+    "@remotion/zod-types": "4.0.547",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.547",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.2",
+    "typescript": "5.9.3"
+  }
+}
