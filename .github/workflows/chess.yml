@@ -59,7 +59,7 @@ jobs:
             legals-mate) COMP=LegalsMate ;;
             *) COMP=BishopSacrifice ;;
           esac
-          npx remotion render "$COMP" "out/${{ inputs.video }}.mp4" --gl=swangle
+          npx remotion render "$COMP" "out/${{ inputs.video }}.mp4" --gl=swangle --timeout=300000
           ls -lh out
 
       - name: Upload MP4
