@@ -1,0 +1,11 @@
+[Event "Alien Gambit (example line)"]
+[Site "?"]
+[Date "????.??.??"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Opening "Caro-Kann Defense: Alien Gambit (B15)"]
+[Annotator "Moves 1-6: Alien Gambit per the lichess opening database and Wikipedia. Moves 7-13: illustrative continuation verified with Stockfish 16 (not a historical game). After 8...Be6? mate in 5 is forced; 8...e6 was safe."]
+
+1. e4 c6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Nf6 5. Ng5 h6 6. Nxf7 Kxf7 7. Bc4+ Kg6
+8. Nf3 Be6 9. Ne5+ Kh7 10. Qd3+ Ne4 11. Qxe4+ Bf5 12. Qxf5+ g6 13. Qxg6# 1-0

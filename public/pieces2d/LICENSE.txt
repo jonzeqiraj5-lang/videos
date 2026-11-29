@@ -1,0 +1,4 @@
+Chess piece artwork: "cburnett" set by Colin M.L. Burnett
+https://commons.wikimedia.org/wiki/Category:SVG_chess_pieces
+Licensed under GPLv2+ (as distributed with lichess-org/lila), also available under BSD / GFDL on Wikimedia Commons.
+Colours modified (ivory / charcoal) for this project.

@@ -27,7 +27,7 @@ try {
 }
 const history = game.history({ verbose: true });
 const headers = game.getHeaders();
-const GAME = headers.White === "Donald Byrne" ? "byrne-fischer" : headers.Event === "Legal's Mate" ? "legal" : "other";
+const GAME = headers.White === "Donald Byrne" ? "byrne-fischer" : headers.Event === "Legal's Mate" ? "legal" : headers.Event?.startsWith("Alien Gambit") ? "alien" : "other";
 if (!game.isCheckmate()) fail("final position is not checkmate");
 ok(`PGN parsed: ${headers.White} vs ${headers.Black}, ${headers.Date}, ${history.length} plies`);
 ok("every move is legal (replayed by chess.js) and the game ends in checkmate");
@@ -182,6 +182,36 @@ if (GAME === "legal") {
   claim(["d8", "f8", "d6"].every((s) => p.get(s)?.color === "b"), "Black's own queen, bishop and pawn block d8, f8 and d6");
   const wq = p.board().flat().filter((c) => c && c.color === "w" && c.type === "q").length;
   claim(wq === 0, "White mates without a queen, using two knights and a bishop");
+}
+
+if (GAME === "alien") {
+  const line = history.map((m) => m.san).join(" ");
+  claim(line.startsWith("e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Ng5 h6 Nxf7"), "moves 1-6 are the Alien Gambit (lichess opening database, B15)");
+  p = posAfter(10);
+  claim(p.attackers("f7", "w").includes("g5") && p.attackers("g5", "b").includes("h6"), "5…h6 attacks the g5 knight, which eyes f7");
+  p = posAfter(11);
+  claim(p.attackers("f7", "b").includes("e8"), "6.Nxf7 puts the knight next to the king, which can capture it");
+  p = posAfter(13);
+  claim(checkers(p).join() === "c4", "7.Bc4+ is check from the bishop");
+  p = posAfter(15);
+  claim(["e5", "h4"].every((s) => p.attackers(s, "w").includes("f3")), "8.Nf3 eyes e5 and h4");
+  p = posAfter(17);
+  claim(checkers(p).join() === "e5", "9.Ne5+ is check from the knight");
+  p = posAfter(19);
+  claim(checkers(p).join() === "d3", "10.Qd3+ is check along the diagonal");
+  p = posAfter(20);
+  claim(p.get("e4")?.type === "n" && p.get("e4")?.color === "b", "10…Ne4 blocks with the knight");
+  p = posAfter(21);
+  claim(checkers(p).join() === "e4", "11.Qxe4+ is check again");
+  p = posAfter(22);
+  claim(p.get("f5")?.type === "b", "11…Bf5 blocks with the bishop");
+  p = posAfter(23);
+  claim(checkers(p).join() === "f5", "12.Qxf5+ is check");
+  p = posAfter(25);
+  claim(p.isCheckmate() && checkers(p).join() === "g6", "13.Qxg6# is mate by the queen");
+  claim(p.attackers("g6", "w").includes("e5"), "the knight on e5 protects the queen");
+  claim(p.attackers("g8", "w").includes("c4"), "the bishop on c4 covers g8");
+  claim(p.get("h8")?.type === "r" && p.get("h6")?.type === "p", "Black's own rook and pawn block h8 and h6");
 }
 
 // ---------- 5. Write output ----------

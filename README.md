@@ -86,6 +86,7 @@ A cinematic 3D chess pipeline (Remotion + three.js) with an AI narrator, synced 
 
 | Composition | Script | Length |
 |---|---|---|
+| `AlienGambit` | `chess/scripts/alien-gambit.json` | exactly 90 s at 60 fps, **2D board** (`src/Chess2D`): the Alien Gambit with an engine-checked example line |
 | `LegalsMate` | `chess/scripts/legals-mate.json` | exactly 90 s at 60 fps, Chess.com green board: the Legal's Mate trap |
 | `BishopSacrifice` | `chess/scripts/sacrifice.json` | 20 s: 17…Be6!!, the windmill, and why the queen sacrifice wins |
 | `GameOfTheCentury` | `chess/scripts/full-game.json` | full game, about 6 min |
@@ -109,3 +110,11 @@ Python setup: `python3 -m venv .venv && .venv/bin/pip install -r chess/requireme
 ## Editing a video
 
 Edit `chess/scripts/*.json`. Each cue has narration `text`, optional `moves` (must be the real SAN moves in order, or validation fails), `shot` (camera preset or `{focus, dist, elev, az, drift}`), `arrows`, `highlights`, `badge`, `sfx`, `speed` (below 1 means slow motion) and `pause`. Words in `pronunciations` are respelled for the voice only; subtitles keep the real spelling. `startAfter` starts the clip from a later position in the game. Other script options: `pgn` (which game file), `theme` (`wood` or `green`), `fps`, `duration` (exact total length in seconds), per-cue `at` (pin a section to an exact second), `players` and `endCard` text.
+
+### 2D board (Alien Gambit)
+
+`src/Chess2D` is a 2D renderer (no WebGL, so it renders much faster): emerald #174B3A and cream #E9DFC5 squares, charcoal #26382E frame, ivory/charcoal Staunton pieces. Pieces glide between squares, and captured pieces fly to a tray instead of vanishing. Camera zooms and pans, arrows animate (knight arrows are L-shaped), and moves are highlighted.
+
+Moves 1–6 are the Alien Gambit as listed in the lichess opening database (B15) and on Wikipedia. Moves 7–13 are an example continuation, not a historical game. `chess/pipeline/engine_check.py` proves with Stockfish that mate is forced after 8…Be6?, and that 8…e6 was safe. The video labels this part "EXAMPLE LINE · ENGINE-CHECKED".
+
+Piece artwork: "cburnett" set by Colin M.L. Burnett (GPLv2+ / BSD / GFDL), recoloured. See `public/pieces2d/LICENSE.txt`.

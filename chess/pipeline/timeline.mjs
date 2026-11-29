@@ -151,6 +151,7 @@ const timeline = {
   name: NAME,
   title: script.title,
   theme: script.theme ?? "wood",
+  exampleFromPly: script.exampleFromPly ?? null,
   players: script.players ?? null,
   endCardText: script.endCard ?? null,
   subtitle: script.subtitle,

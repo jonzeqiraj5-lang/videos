@@ -9,8 +9,8 @@ on:
       video:
         description: "Which video"
         type: choice
-        options: [legals-mate, sacrifice, full-game]
-        default: legals-mate
+        options: [alien-gambit, legals-mate, sacrifice, full-game]
+        default: alien-gambit
       rebuild:
         description: "Regenerate narration, timeline and soundtrack first (needed after editing chess/scripts/*.json)"
         type: boolean
@@ -47,7 +47,11 @@ jobs:
         if: ${{ inputs.rebuild }}
         run: |
           pip install -r chess/requirements.txt
-          PYTHON=python node chess/pipeline/build.mjs "${{ inputs.video }}"
+          sudo apt-get install -y --no-install-recommends stockfish
+          PYTHON=python STOCKFISH=/usr/games/stockfish node chess/pipeline/build.mjs "${{ inputs.video }}"
+
+      - name: Install emoji font
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-color-emoji
 
       - name: Download headless browser
         run: npx remotion browser ensure
@@ -57,6 +61,7 @@ jobs:
           case "${{ inputs.video }}" in
             full-game) COMP=GameOfTheCentury ;;
             legals-mate) COMP=LegalsMate ;;
+            alien-gambit) COMP=AlienGambit ;;
             *) COMP=BishopSacrifice ;;
           esac
           npx remotion render "$COMP" "out/${{ inputs.video }}.mp4" --gl=swangle --timeout=300000

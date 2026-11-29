@@ -1,0 +1,375 @@
+{
+  "title": "THE ALIEN GAMBIT 👽",
+  "subtitle": "Caro-Kann Defense · B15",
+  "pgn": "alien-gambit.pgn",
+  "fps": 60,
+  "duration": 90,
+  "voice": "bm_george",
+  "lang": "en-gb",
+  "speed": 1.1,
+  "exampleFromPly": 13,
+  "endCard": {
+    "kicker": "13. Qxg6#",
+    "title": "THE ALIEN GAMBIT 👽",
+    "subtitle": "CHECKMATE."
+  },
+  "pacing": {
+    "introLead": 0.6,
+    "cueGap": 0.3,
+    "plyGap": 0.25,
+    "narrDelay": 0.15,
+    "shotTransition": 1.2,
+    "tail": 0.5
+  },
+  "pronunciations": {
+    "Caro-Kann": "Karo-Kan"
+  },
+  "cues": [
+    {
+      "id": "hook-1",
+      "at": 0,
+      "section": "suspense",
+      "title": true,
+      "shot": {
+        "zoom": 1.0
+      },
+      "highlights": [
+        [
+          "e8",
+          "red"
+        ]
+      ],
+      "text": "Would you sacrifice your knight, just to hunt down your opponent's king?"
+    },
+    {
+      "id": "hook-2",
+      "section": "suspense",
+      "text": "Welcome to the Alien Gambit."
+    },
+    {
+      "id": "op-1",
+      "at": 8,
+      "section": "opening",
+      "moves": [
+        "e4",
+        "c6",
+        "d4",
+        "d5"
+      ],
+      "shot": {
+        "zoom": 1.0
+      },
+      "text": "It begins as a calm Caro-Kann. e4, c6, d4, d5."
+    },
+    {
+      "id": "op-2",
+      "section": "opening",
+      "moves": [
+        "Nc3",
+        "dxe4",
+        "Nxe4",
+        "Nf6"
+      ],
+      "text": "Black takes on e4 and challenges the knight."
+    },
+    {
+      "id": "op-3",
+      "section": "opening",
+      "moves": [
+        "Ng5",
+        "h6"
+      ],
+      "shot": {
+        "focus": "f6",
+        "zoom": 1.25
+      },
+      "arrows": [
+        [
+          "g5",
+          "f7",
+          "gold"
+        ],
+        [
+          "h6",
+          "g5",
+          "red"
+        ]
+      ],
+      "text": "Instead of retreating, White jumps to g5, and Black kicks it with h6."
+    },
+    {
+      "id": "sac-1",
+      "at": 25,
+      "section": "suspense",
+      "sfx": "whoosh",
+      "shot": {
+        "focus": "f7",
+        "zoom": 1.6
+      },
+      "highlights": [
+        [
+          "f7",
+          "gold"
+        ]
+      ],
+      "arrows": [
+        [
+          "g5",
+          "f7",
+          "gold"
+        ]
+      ],
+      "pause": 0.4,
+      "text": "Any normal player would retreat. Instead, White does the unthinkable."
+    },
+    {
+      "id": "sac-2",
+      "section": "be6",
+      "moves": [
+        "Nxf7"
+      ],
+      "speed": 0.4,
+      "badge": "6. Nxf7!?",
+      "sfx": "boom",
+      "pause": 0.3,
+      "text": "Knight takes f7!"
+    },
+    {
+      "id": "sac-3",
+      "section": "be6",
+      "moves": [
+        "Kxf7"
+      ],
+      "speed": 0.7,
+      "shot": {
+        "focus": "f7",
+        "zoom": 1.45
+      },
+      "text": "A pure sacrifice. The king simply takes it."
+    },
+    {
+      "id": "sac-4",
+      "section": "be6",
+      "shot": {
+        "focus": "e5",
+        "zoom": 1.15
+      },
+      "text": "White is a whole piece down, and even the computer prefers Black."
+    },
+    {
+      "id": "sac-5",
+      "section": "be6",
+      "highlights": [
+        [
+          "f7",
+          "red"
+        ],
+        [
+          "e6",
+          "gold"
+        ],
+        [
+          "g6",
+          "gold"
+        ]
+      ],
+      "text": "But the king has lost its shelter, and the lines are open."
+    },
+    {
+      "id": "atk-1",
+      "at": 45,
+      "section": "windmill",
+      "moves": [
+        "Bc4+"
+      ],
+      "speed": 0.8,
+      "shot": {
+        "focus": "e6",
+        "zoom": 1.3
+      },
+      "arrows": [
+        [
+          "c4",
+          "f7",
+          "red"
+        ]
+      ],
+      "badge": "7. Bc4+",
+      "text": "Here is one way it can go. Bishop c4, check!"
+    },
+    {
+      "id": "atk-2",
+      "section": "windmill",
+      "moves": [
+        "Kg6"
+      ],
+      "text": "The king steps up to g6."
+    },
+    {
+      "id": "atk-3",
+      "section": "windmill",
+      "moves": [
+        "Nf3"
+      ],
+      "shot": {
+        "focus": "f5",
+        "zoom": 1.3
+      },
+      "arrows": [
+        [
+          "f3",
+          "e5",
+          "gold"
+        ],
+        [
+          "f3",
+          "h4",
+          "gold"
+        ]
+      ],
+      "text": "The other knight joins, eyeing e5 and h4."
+    },
+    {
+      "id": "atk-4",
+      "section": "windmill",
+      "moves": [
+        "Be6"
+      ],
+      "speed": 0.7,
+      "badge": "8… Be6?",
+      "highlights": [
+        [
+          "e6",
+          "red"
+        ]
+      ],
+      "text": "Black offers a bishop trade. It looks natural, but it loses."
+    },
+    {
+      "id": "atk-5",
+      "section": "windmill",
+      "text": "Pawn to e6 was safe. Now mate is forced."
+    },
+    {
+      "id": "trap-1",
+      "at": 65,
+      "section": "hunt",
+      "moves": [
+        "Ne5+",
+        "Kh7"
+      ],
+      "shot": {
+        "focus": "g6",
+        "zoom": 1.5
+      },
+      "arrows": [
+        [
+          "e5",
+          "g6",
+          "red"
+        ]
+      ],
+      "text": "Knight e5, check. The king runs back to h7."
+    },
+    {
+      "id": "trap-2",
+      "section": "hunt",
+      "moves": [
+        "Qd3+",
+        "Ne4"
+      ],
+      "shot": {
+        "focus": "f5",
+        "zoom": 1.25
+      },
+      "arrows": [
+        [
+          "d3",
+          "h7",
+          "red"
+        ]
+      ],
+      "text": "Queen d3, check! Black blocks with the knight."
+    },
+    {
+      "id": "trap-3",
+      "section": "hunt",
+      "moves": [
+        "Qxe4+",
+        "Bf5"
+      ],
+      "text": "The queen takes it. Check again, and the bishop blocks."
+    },
+    {
+      "id": "trap-4",
+      "section": "hunt",
+      "moves": [
+        "Qxf5+",
+        "g6"
+      ],
+      "shot": {
+        "focus": "g6",
+        "zoom": 1.5
+      },
+      "highlights": [
+        [
+          "h7",
+          "red"
+        ]
+      ],
+      "text": "Queen takes f5. Only the g-pawn is left."
+    },
+    {
+      "id": "mate-1",
+      "at": 80,
+      "section": "mate",
+      "moves": [
+        "Qxg6#"
+      ],
+      "speed": 0.4,
+      "shot": {
+        "focus": "g6",
+        "zoom": 1.7
+      },
+      "badge": "13. Qxg6#",
+      "sfx": "mate",
+      "pause": 0.3,
+      "text": "Queen takes g6. Checkmate!"
+    },
+    {
+      "id": "mate-2",
+      "section": "mate",
+      "endCard": true,
+      "shot": {
+        "zoom": 1.0
+      },
+      "highlights": [
+        [
+          "h7",
+          "red"
+        ],
+        [
+          "g8",
+          "gold"
+        ],
+        [
+          "g7",
+          "gold"
+        ]
+      ],
+      "arrows": [
+        [
+          "e5",
+          "g6",
+          "gold"
+        ],
+        [
+          "c4",
+          "g8",
+          "gold"
+        ]
+      ],
+      "text": "The knight guards the queen, and the bishop seals g8."
+    }
+  ]
+}

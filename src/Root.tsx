@@ -1,5 +1,6 @@
 import { Composition } from "remotion";
 import { BishopSacrifice, GameOfTheCentury, LegalsMate, timelines } from "./GameOfTheCentury";
+import { AlienGambit, alienTimeline } from "./Chess2D";
 import { FPS, HEIGHT, WIDTH } from "./config";
 import { TikTokVideo } from "./TikTokVideo";
 import { calculateTikTokMetadata } from "./TikTokVideo/timing";
@@ -19,6 +20,14 @@ export const RemotionRoot: React.FC = () => {
       schema={tiktokSchema}
       defaultProps={defaultTikTokProps}
       calculateMetadata={calculateTikTokMetadata}
+    />
+    <Composition
+      id="AlienGambit"
+      component={AlienGambit}
+      width={WIDTH}
+      height={HEIGHT}
+      fps={alienTimeline.fps}
+      durationInFrames={alienTimeline.durationInFrames}
     />
     <Composition
       id="LegalsMate"
